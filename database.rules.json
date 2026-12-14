@@ -3,6 +3,29 @@
     "catalog": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62'"
+    },
+    "private": {
+      ".read": "auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62'",
+      ".write": "auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62'"
+    },
+    "orders": {
+      ".read": "auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62'",
+      ".indexOn": [
+        "ts"
+      ],
+      "$oid": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62')",
+        ".validate": "newData.hasChildren(['ts','name','phone','total','items']) && newData.child('ts').isNumber() && newData.child('ts').val() <= now + 300000 && newData.child('ts').val() >= now - 86400000 && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('phone').isString() && newData.child('phone').val().length <= 25 && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() < 10000000 && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 300))"
+      }
+    },
+    "visits": {
+      ".read": "auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62'",
+      "$day": {
+        "$vid": {
+          ".write": "(!data.exists() && newData.isNumber()) || (auth != null && auth.uid === 'dZzrUj5GgPW9UIZubcVfBqycyv62')",
+          ".validate": "newData.isNumber()"
+        }
+      }
     }
   }
 }
