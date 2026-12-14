@@ -1,5 +1,5 @@
 // Service worker: يخلي التطبيق يفتح بسرعة وبدون نت (الشكل بس، الأسعار بتتحمل من النت).
-var V = 'wholesale-catalog-v1';
+var V = 'wholesale-catalog-v3';
 var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
